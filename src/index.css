@@ -399,3 +399,48 @@ html.light[data-palette="glass"] .glass-input { background: rgba(255, 255, 255, 
   html[data-palette="glass"]:not(.light) .glass-panel,
   html[data-palette="glass"]:not(.light) .glass-card { background: #14234a; }
 }
+
+html[data-palette="glass"] .nx-bottom-nav {
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  border-radius: 30px;
+  border: 1px solid var(--nx-glass-b);
+  background: var(--nx-glass);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+html[data-palette="glass"]:not(.light) .nx-sheet,
+html[data-palette="glass"]:not(.light) [class*="inset-0"][class*="bg-black"] > [class*="bg-slate-9"] {
+  background: linear-gradient(rgba(14, 28, 66, 0.78), rgba(14, 28, 66, 0.78)), rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.26);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+html.light[data-palette="glass"] .nx-sheet,
+html.light[data-palette="glass"] [class*="inset-0"][class*="bg-black"] > [class*="bg-slate-9"] {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+html[data-palette="glass"] [class*="inset-0"][class*="bg-black"] {
+  background-color: rgba(8, 16, 40, 0.38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+html[data-palette="glass"]:not(.light) .nx-sheet button[class*="bg-slate-9"] {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+html.light[data-palette="glass"] [class*="light:bg-white"],
+html.light[data-palette="glass"] [class*="light:bg-[#f8fafc]"],
+html.light[data-palette="glass"] [class*="light:bg-[#fff"] {
+  background-color: rgba(255, 255, 255, 0.62);
+}
+html.light[data-palette="glass"] .nx-sheet button[class*="light:bg-"] {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+html.light[data-palette="glass"] .nx-bottom-nav { background: rgba(255, 255, 255, 0.66); }

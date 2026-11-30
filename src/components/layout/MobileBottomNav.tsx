@@ -129,7 +129,7 @@ export const MobileBottomNav: React.FC = () => {
   };
 
   return (
-    <div ref={navRef} className={`fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-slate-800 bg-slate-950/90 px-2 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90 light:border-[#e2e8f0] light:bg-white/95`}>
+    <div ref={navRef} className={`nx-bottom-nav fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-slate-800 bg-slate-950/90 px-2 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90 light:border-[#e2e8f0] light:bg-white/95`}>
       {ind && <span className={`pointer-events-none absolute top-2 bottom-2 rounded-2xl bg-blue-500/15 ring-1 ring-blue-500/30 ${stretching ? 'fx-stretch' : ''}`} style={{ left: ind.left, width: ind.width, transition: 'left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)' }} />}
       {firstHalf.map(renderTab)}
 
@@ -157,7 +157,7 @@ export const MobileBottomNav: React.FC = () => {
 
       {moreOpen && createPortal(
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center" onClick={() => setMoreOpen(false)} dir={isRTL ? 'rtl' : 'ltr'}>
-          <div className="max-h-[80vh] w-full max-w-md space-y-3 overflow-y-auto rounded-t-3xl border border-slate-800 bg-slate-950 p-4 pb-6 shadow-2xl sm:rounded-3xl light:bg-white" onClick={(e) => e.stopPropagation()}>
+          <div className="nx-sheet max-h-[80vh] w-full max-w-md space-y-3 overflow-y-auto rounded-t-3xl border border-slate-800 bg-slate-950 p-4 pb-6 shadow-2xl sm:rounded-3xl light:bg-white" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-extrabold text-white light:text-[#0f172a]">{isRTL ? 'القائمة' : 'Menu'}</h3>
               <button onClick={() => setMoreOpen(false)} className="rounded p-1 text-slate-400 hover:bg-slate-800"><X className="h-4 w-4" /></button>
