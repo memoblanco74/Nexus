@@ -28,6 +28,7 @@ interface UserProfile {
   phone: string | null;
   roleCode: RoleCode;
   preferredTheme: 'dark' | 'light';
+  preferredPalette: string | null;
   preferredLanguage: 'ar' | 'en';
   avatarUrl: string | null;
   notificationPrefs: NotificationPrefs;
@@ -149,6 +150,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       phone: userRow.phone,
       roleCode: roleRow.code,
       preferredTheme: (userRow.preferred_theme === 'light' ? 'light' : 'dark') as 'dark' | 'light',
+      preferredPalette: (userRow as any).preferred_palette || null,
       preferredLanguage: ((userRow as any).preferred_language === 'en' ? 'en' : 'ar') as 'ar' | 'en',
       notificationPrefs: (() => {
         let stored: any = (userRow as any).notification_prefs;

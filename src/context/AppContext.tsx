@@ -1,3 +1,4 @@
+import { PaletteKey, isPalette, applyPalette } from '../lib/palettes';
 import { isPushSupported, subscribeToPush } from '../lib/webPush';
 import { cleanPaymentLink } from '../lib/paymentLink';
 import { SYSTEM_VOCAB, DEFAULT_SYSTEM_KEY } from '../lib/systemVocab';
@@ -88,6 +89,8 @@ interface AppContextType {
   toggleLanguage: () => void;
   theme: ThemeMode;
   setTheme: (theme: ThemeMode) => void;
+  palette: PaletteKey;
+  setPalette: (p: PaletteKey) => void;
   toggleTheme: (e?: React.MouseEvent) => void;
   dataLoading: boolean;
   isRTL: boolean;
@@ -406,6 +409,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       htmlEl.classList.remove('dark');
     }
   }, [language, isRTL, theme]);
+
+  const [palette, setPaletteState] = useState<PaletteKey>(() => {
+    try {
+      const v = localStorage.getItem('nexus_palette');
+      return isPalette(v) ? v : 'classic';
+    } catch {
+      return 'classic';
+    }
+  });
+  useEffect(() => {
+    applyPalette(palette);
+    try {
+      localStorage.setItem('nexus_palette', palette);
+    } catch {}
+  }, [palette]);
+  const setPalette = (p: PaletteKey) => {
+    setPaletteState(p);
+    if (profile && !viewAs) {
+      supabase.from('users').update({ preferred_palette: p }).eq('id', profile.id).then(() => {}, () => {});
+    }
+  };
+  useEffect(() => {
+    if (profile && isPalette(profile.preferredPalette)) setPaletteState(profile.preferredPalette);
+  }, [profile?.id]);
 
   useEffect(() => {
     try {
@@ -1931,6 +1958,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toggleLanguage,
         theme,
         setTheme,
+        palette,
+        setPalette,
         toggleTheme,
         dataLoading,
         isRTL,

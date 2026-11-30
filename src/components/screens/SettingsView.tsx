@@ -1,6 +1,7 @@
 import React from 'react';
 import { SendPlane } from '../fx/SendPlane';
 import { useApp } from '../../context/AppContext';
+import { PALETTES } from '../../lib/palettes';
 import { alertsHint } from '../../lib/systemText';
 import { ChangePasswordCard, UserManagementCard } from './AccountSecurityCards';
 import { ReferralOverviewCard } from './ReferralParts';
@@ -11,7 +12,7 @@ import { subscribeToPush, isPushSupported } from '../../lib/webPush';
 import { Settings, Shield, Globe, Bell, Database, Lock, Save, Send } from 'lucide-react';
 
 export const SettingsView: React.FC = () => {
-  const { language, toggleLanguage, theme, toggleTheme, isRTL, showToast, t, systemKey } = useApp();
+  const { language, toggleLanguage, theme, toggleTheme, isRTL, showToast, t, systemKey, palette, setPalette } = useApp();
   const { profile, updateNotificationPrefs } = useAuth();
   const prefs = profile?.notificationPrefs || DEFAULT_NOTIFICATION_PREFS;
   const isAdmin = profile?.roleCode === 'super_admin';
@@ -106,7 +107,7 @@ export const SettingsView: React.FC = () => {
           <div className="flex items-center justify-between py-2 border-b border-slate-800/60">
             <div>
               <p className="text-xs font-semibold text-white">{isRTL ? 'لغة الواجهة' : 'Interface Language'}</p>
-              <span className="text-[11px] text-slate-400">Current: {language === 'ar' ? 'العربية (RTL)' : 'English (LTR)'}</span>
+              <span className="text-[11px] text-slate-400">{isRTL ? 'الحالية: ' : 'Current: '}{language === 'ar' ? 'العربية' : 'English'}</span>
             </div>
             <button
               onClick={toggleLanguage}
@@ -119,14 +120,33 @@ export const SettingsView: React.FC = () => {
           <div className="flex items-center justify-between py-2">
             <div>
               <p className="text-xs font-semibold text-white">{isRTL ? 'نمط المظهر' : 'Theme Mode'}</p>
-              <span className="text-[11px] text-slate-400">Current: {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
+              <span className="text-[11px] text-slate-400">{isRTL ? 'الحالي: ' : 'Current: '}{theme === 'dark' ? (isRTL ? 'الوضع الداكن' : 'Dark mode') : (isRTL ? 'الوضع الفاتح' : 'Light mode')}</span>
             </div>
             <button
               onClick={toggleTheme}
               className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
             >
-              {theme === 'dark' ? 'Enable Light Mode' : 'Enable Dark Mode'}
+              {theme === 'dark' ? (isRTL ? 'تفعيل الوضع الفاتح' : 'Enable light mode') : (isRTL ? 'تفعيل الوضع الداكن' : 'Enable dark mode')}
             </button>
+          </div>
+
+          <div className="space-y-2 border-t border-slate-800/60 pt-3">
+            <p className="text-xs font-semibold text-white">{isRTL ? 'ألوان التطبيق' : 'App colors'}</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {PALETTES.map((p) => (
+                <button
+                  key={p.key}
+                  onClick={() => setPalette(p.key)}
+                  className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs transition ${palette === p.key ? 'border-blue-500 bg-blue-500/10 text-white' : 'border-slate-700 text-slate-300 hover:bg-slate-800'}`}
+                >
+                  <span className="flex -space-x-1.5 rtl:space-x-reverse">
+                    <i className="block h-4 w-4 rounded-full border border-white/30" style={{ background: p.dot[0] }} />
+                    <i className="block h-4 w-4 rounded-full border border-white/30" style={{ background: p.dot[1] }} />
+                  </span>
+                  <span className="truncate">{isRTL ? p.ar : p.en}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
