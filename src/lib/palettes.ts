@@ -11,6 +11,8 @@ export const PALETTES: { key: PaletteKey; ar: string; en: string; dot: [string, 
   { key: 'gold', ar: 'ذهبي دافئ', en: 'Warm Gold', dot: ['#f59e0b', '#fcd34d'] },
 ];
 
+export const DEFAULT_PALETTE: PaletteKey = 'glass';
+
 export const isPalette = (v: unknown): v is PaletteKey => PALETTES.some((p) => p.key === v);
 
 export const applyPalette = (key: PaletteKey) => {

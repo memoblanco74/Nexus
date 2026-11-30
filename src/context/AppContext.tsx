@@ -1,4 +1,4 @@
-import { PaletteKey, isPalette, applyPalette } from '../lib/palettes';
+import { PaletteKey, DEFAULT_PALETTE, isPalette, applyPalette } from '../lib/palettes';
 import { isPushSupported, subscribeToPush } from '../lib/webPush';
 import { cleanPaymentLink } from '../lib/paymentLink';
 import { SYSTEM_VOCAB, DEFAULT_SYSTEM_KEY } from '../lib/systemVocab';
@@ -413,9 +413,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [palette, setPaletteState] = useState<PaletteKey>(() => {
     try {
       const v = localStorage.getItem('nexus_palette');
-      return isPalette(v) ? v : 'classic';
+      return isPalette(v) ? v : DEFAULT_PALETTE;
     } catch {
-      return 'classic';
+      return DEFAULT_PALETTE;
     }
   });
   useEffect(() => {
@@ -431,7 +431,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
   useEffect(() => {
-    if (profile && isPalette(profile.preferredPalette)) setPaletteState(profile.preferredPalette);
+    if (!profile) return;
+    setPaletteState(isPalette(profile.preferredPalette) ? profile.preferredPalette : DEFAULT_PALETTE);
   }, [profile?.id]);
 
   useEffect(() => {
