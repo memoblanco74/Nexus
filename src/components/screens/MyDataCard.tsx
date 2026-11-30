@@ -3,6 +3,7 @@ import { Database, Download, FileSpreadsheet, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabaseClient';
+import { dataScope } from '../../lib/systemText';
 
 const inputClass =
   'w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none';
@@ -45,7 +46,8 @@ const download = (content: string, filename: string, type: string) => {
 };
 
 export const ProjectDataCard: React.FC = () => {
-  const { isRTL, showToast, activeTenant, wipeTenantData } = useApp();
+  const { isRTL, showToast, activeTenant, wipeTenantData, systemKey } = useApp();
+  const scope = dataScope(systemKey, isRTL);
   const [exporting, setExporting] = useState<'json' | 'xls' | null>(null);
   const [phrase, setPhrase] = useState('');
   const [wiping, setWiping] = useState(false);
@@ -87,8 +89,8 @@ export const ProjectDataCard: React.FC = () => {
       <div className="space-y-2">
         <p className="text-[11px] text-slate-400">
           {isRTL
-            ? 'حمّل نسخة كاملة من كل بيانات مشاريعك (المساعدين، الأطفال أو المرضى، الحجوزات، الفواتير، المصروفات، المخزون، الاشتراكات).'
-            : 'Download a full copy of all your project data (assistants, children or patients, bookings, invoices, expenses, inventory, subscriptions).'}
+            ? `حمّل نسخة كاملة من بيانات مشروعك (الفريق، ${scope}).`
+            : `Download a full copy of your project data (team, ${scope}).`}
         </p>
         <div className="flex flex-wrap gap-2">
           <button
@@ -117,8 +119,8 @@ export const ProjectDataCard: React.FC = () => {
         </p>
         <p className="text-[11px] leading-relaxed text-slate-400">
           {isRTL
-            ? `ستُحذف كل البيانات المسجلة في "${projectName}" (الأطفال أو المرضى، الحضور، الحجوزات، الفواتير، المصروفات، المخزون، الاشتراكات والمدفوعات). يبقى المشروع والمساعدون واشتراكك كما هم. لا يمكن التراجع عن ذلك، لذا صدّر نسخة أولاً.`
-            : `All data recorded in "${projectName}" will be erased. The project, assistants and your subscription stay. This cannot be undone, so export a copy first.`}
+            ? `ستُحذف كل البيانات المسجلة في "${projectName}" (${scope}). يبقى المشروع والمساعدون واشتراكك كما هم. لا يمكن التراجع عن ذلك، لذا صدّر نسخة أولاً.`
+            : `All data recorded in "${projectName}" (${scope}) will be erased. The project, assistants and your subscription stay. This cannot be undone, so export a copy first.`}
         </p>
         <input value={phrase} onChange={(e) => setPhrase(e.target.value)} placeholder={isRTL ? 'اكتب اسم المشروع للتأكيد' : 'Type the project name to confirm'} className={inputClass} />
         <button

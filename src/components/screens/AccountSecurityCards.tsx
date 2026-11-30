@@ -251,7 +251,7 @@ export const UserManagementCard: React.FC = () => {
               <div className="space-y-2 rounded-xl border border-red-500/30 bg-red-500/5 p-3">
                 <p className="text-[11px] leading-relaxed text-red-300">
                   {isRTL
-                    ? `سيتم حذف حساب "${u.user_name}" وكل المساعدين التابعين له وكل بياناته (مرضى، حجوزات، فواتير، مخزون، مصروفات) نهائيًا من قاعدة البيانات. اكتب اسم المستخدم للتأكيد.`
+                    ? `سيتم حذف حساب "${u.user_name}" وكل المساعدين التابعين له وكل بيانات مشاريعه نهائيًا من قاعدة البيانات. اكتب اسم المستخدم للتأكيد.`
                     : `This permanently erases "${u.user_name}", all their assistants and all their data from the database. Type the username to confirm.`}
                 </p>
                 <div className="flex gap-2">

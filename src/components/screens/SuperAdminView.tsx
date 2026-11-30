@@ -10,6 +10,7 @@ import { SaveButton } from '../ui/SaveButton';
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
+import { dataScope } from '../../lib/systemText';
 import {
   TrendingUp,
   Building,
@@ -923,12 +924,13 @@ export const SuperAdminView: React.FC = () => {
                           <button
                             onClick={async () => {
                               const name = language === 'ar' ? sub.tenantNameAr : sub.tenantName;
+                              const subKey = systemTemplates.find((tpl) => tpl.id === tenants.find((tn) => tn.id === sub.id)?.systemId)?.key;
                               const confirmed = await askConfirm({
                                 danger: true,
                                 title: isRTL ? 'حذف المشترك نهائياً' : 'Delete subscriber permanently',
                                 message: isRTL
-                                  ? `هل أنت متأكد أنك تريد حذف "${name}" نهائيًا؟ سيتم حذف جميع بياناته (مرضى، حجوزات، فواتير، مخزون) ولا يمكن استرجاعها.`
-                                  : `Permanently delete "${name}"? All their data (patients, bookings, invoices, inventory) will be erased and cannot be recovered.`,
+                                  ? `هل أنت متأكد أنك تريد حذف "${name}" نهائيًا؟ سيتم حذف جميع بياناته (${dataScope(subKey, true)}) ولا يمكن استرجاعها.`
+                                  : `Permanently delete "${name}"? All their data (${dataScope(subKey, false)}) will be erased and cannot be recovered.`,
                               });
                               if (confirmed) deleteTenant(sub.id);
                             }}

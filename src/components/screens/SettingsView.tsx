@@ -1,6 +1,7 @@
 import React from 'react';
 import { SendPlane } from '../fx/SendPlane';
 import { useApp } from '../../context/AppContext';
+import { alertsHint } from '../../lib/systemText';
 import { ChangePasswordCard, UserManagementCard } from './AccountSecurityCards';
 import { ReferralOverviewCard } from './ReferralParts';
 import { DeleteAccountCard } from './MyDataCard';
@@ -10,7 +11,7 @@ import { subscribeToPush, isPushSupported } from '../../lib/webPush';
 import { Settings, Shield, Globe, Bell, Database, Lock, Save, Send } from 'lucide-react';
 
 export const SettingsView: React.FC = () => {
-  const { language, toggleLanguage, theme, toggleTheme, isRTL, showToast, t } = useApp();
+  const { language, toggleLanguage, theme, toggleTheme, isRTL, showToast, t, systemKey } = useApp();
   const { profile, updateNotificationPrefs } = useAuth();
   const prefs = profile?.notificationPrefs || DEFAULT_NOTIFICATION_PREFS;
   const isAdmin = profile?.roleCode === 'super_admin';
@@ -77,7 +78,7 @@ export const SettingsView: React.FC = () => {
     rows.push({
       key: 'systemDevice',
       title: isRTL ? 'إشعارات النظام' : 'System alerts',
-      hint: isRTL ? 'حجز جديد، فاتورة مدفوعة، نقص مخزون، وتصلك على الجهاز عندما يكون التطبيق في الخلفية' : 'New booking, paid invoice, low stock, delivered to the device while the app is in the background',
+      hint: alertsHint(systemKey, isRTL),
     });
   }
 
