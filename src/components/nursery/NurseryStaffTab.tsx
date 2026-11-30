@@ -1,3 +1,4 @@
+import { useSwipeTabs } from '../../lib/useSwipeTabs';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { SwipeConfirm } from '../fx/SwipeConfirm';
 import { Plus, Pencil, TrendingUp, Wallet } from 'lucide-react';
@@ -121,6 +122,7 @@ export const NurseryStaffTab: React.FC = () => {
   const views = (['attendance', 'payroll', 'raises'] as const).filter((k) => (k === 'attendance' ? canAtt : k === 'payroll' ? canPay : isFounder && canPay));
   const [viewSel, setView] = useState<'attendance' | 'payroll' | 'raises'>('attendance');
   const view = views.includes(viewSel) ? viewSel : views[0] || 'attendance';
+  useSwipeTabs([...views], view, setView);
   const [hist, setHist] = useState<Hist[]>([]);
   const [bulkPct, setBulkPct] = useState('');
   const [busyRaise, setBusyRaise] = useState(false);

@@ -1,3 +1,4 @@
+import { useSwipeTabs } from '../../lib/useSwipeTabs';
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { buildReportHtml, renderReportPdf } from '../nursery/reportPdf';
@@ -16,6 +17,7 @@ export const ParentPortal: React.FC<{ token: string }> = ({ token }) => {
   const [ar, setAr] = useState(true);
   const [data, setData] = useState<PortalData | null | undefined>(undefined);
   const [tab, setTab] = useState<'report' | 'payments' | 'vaccines' | 'chat'>('report');
+  useSwipeTabs(['report', 'payments', 'vaccines', 'chat'], tab, setTab);
   const [unread, setUnread] = useState(0);
   const [day, setDay] = useState('');
   const [busy, setBusy] = useState(false);

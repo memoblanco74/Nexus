@@ -1,4 +1,5 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useSwipeTabs } from '../../lib/useSwipeTabs';
 
 export const SlideTabs: React.FC<{ tabs: Array<[string, string, React.ReactNode?]>; value: string; onChange: (k: string) => void }> = ({ tabs, value, onChange }) => {
   const wrap = useRef<HTMLDivElement>(null);
@@ -14,6 +15,12 @@ export const SlideTabs: React.FC<{ tabs: Array<[string, string, React.ReactNode?
     const t = window.setTimeout(measure, 120);
     return () => { window.removeEventListener('resize', measure); window.clearTimeout(t); };
   }, [value, tabs.length]);
+
+  useSwipeTabs(tabs.map((x) => x[0]), value, onChange);
+
+  useEffect(() => {
+    wrap.current?.querySelector<HTMLElement>(`[data-tab="${value}"]`)?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+  }, [value]);
 
   return (
     <div ref={wrap} className="relative flex gap-1 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60 p-1">
