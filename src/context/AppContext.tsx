@@ -340,6 +340,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const selectedChatIdRef = useRef('');
   const screenRef = useRef<ScreenId>('founder');
   const profileRef = useRef(profile);
+  const founderConvRef = useRef<string | null>(null);
 
   const [announcement, setAnnouncement] = useState({
     title: 'Scheduled Maintenance',
@@ -669,7 +670,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, [activeTenantId, isSuperAdminRole, refreshNotifications]);
 
-  const unreadNotificationCount = notifications.filter((n) => !n.isRead).length;
+  const NURSERY_ONLY = ['nursery_child_added', 'nursery_payment', 'vaccine_due'];
+  const CLINIC_ONLY = ['online_booking'];
+  const scopedNotifications = isSuperAdminRole
+    ? notifications
+    : notifications.filter((n) => {
+        const c = n.code || '';
+        if (NURSERY_ONLY.includes(c)) return systemKey === 'nursery';
+        if (CLINIC_ONLY.includes(c)) return systemKey !== 'nursery';
+        if (c === 'daily_summary') return (n.params?.kind === 'nursery') === (systemKey === 'nursery');
+        return true;
+      });
+  const unreadNotificationCount = scopedNotifications.filter((n) => !n.isRead).length;
 
   const markNotificationRead = async (id: string) => {
     setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
@@ -741,6 +753,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!profile || profile.roleCode !== 'founder' || !activeTenantId || viewAs) {
       setFounderChatMessages([]);
       setFounderConversationId(null);
+      founderConvRef.current = null;
       return;
     }
 
@@ -761,6 +774,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     if (!conv) return;
     setFounderConversationId(conv.id);
+    founderConvRef.current = conv.id;
 
     const { data: msgs } = await supabase
       .from('support_messages')
@@ -1032,14 +1046,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           screenRef.current === 'super_admin' &&
           (selectedChatIdRef.current === row.conversation_id);
         if (!watching) {
-          const who = chat?.senderName || chat?.tenant || 'Founder';
+          const who = [chat?.tenant, chat?.senderName].filter(Boolean).join(' • ') || 'Founder';
           if (me.notificationPrefs.chatToast) showToast(`${who}: ${row.body}`);
           if (me.notificationPrefs.chatDevice) showDeviceNotification(who, row.body, `chat-${row.conversation_id}`);
           if (me.notificationPrefs.chatSound) playNotificationSound();
         }
       } else {
+        const mine = !founderConvRef.current || row.conversation_id === founderConvRef.current;
         await refreshFounderChat();
-        if (!fromOther) return;
+        if (!fromOther || !mine) return;
         const watching = document.visibilityState === 'visible' && screenRef.current === 'support';
         if (!watching) {
           const who = language === 'ar' ? 'الدعم الفني' : 'Support';
@@ -2015,7 +2030,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         showToast,
         dbHealthy,
         dbLatencyMs,
-        notifications,
+        notifications: scopedNotifications,
         unreadNotificationCount,
         markNotificationRead,
         t,
