@@ -141,7 +141,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     profileIdRef.current = userRow.id;
     loadedAuthUidRef.current = currentSession.user.id;
-    setProfile({
+    const nextProfile: UserProfile = {
       id: userRow.id,
       username: userRow.username,
       fullName: userRow.full_name,
@@ -162,7 +162,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return { ...DEFAULT_NOTIFICATION_PREFS, ...(stored && typeof stored === 'object' ? stored : {}) };
       })(),
       avatarUrl: userRow.avatar_url || null,
-    });
+    };
 
     if (roleRow.code !== 'super_admin') {
       let membershipsRes: any = await supabase
@@ -198,6 +198,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         });
       }
     }
+    setProfile(nextProfile);
   };
 
   useEffect(() => {
