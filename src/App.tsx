@@ -133,6 +133,13 @@ const DashboardContent: React.FC = () => {
 
 const AuthGate: React.FC = () => {
   const { session, profile, loading, signOut } = useAuth();
+  const [grace, setGrace] = React.useState(true);
+  React.useEffect(() => {
+    if (!session || profile) { setGrace(true); return; }
+    setGrace(true);
+    const t = setTimeout(() => setGrace(false), 6000);
+    return () => clearTimeout(t);
+  }, [session, profile]);
 
   if (loading) {
     return (
@@ -143,6 +150,14 @@ const AuthGate: React.FC = () => {
   }
 
   if (!session) return <AuthScreen />;
+
+  if (!profile && grace) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#0b0f17] text-slate-400 text-xs">
+        Loading...
+      </div>
+    );
+  }
 
   if (!profile) {
     return (
