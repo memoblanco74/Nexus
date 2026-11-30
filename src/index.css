@@ -299,3 +299,103 @@ html.light[data-palette="gold"] .border-slate-800{border-color:#f0e1bb;}html.lig
 html[data-palette] .glass-panel{background:var(--nx-panel);border-color:var(--nx-panel-b);box-shadow:inset 0 3px 0 0 var(--nx-top),0 10px 26px -10px rgba(0,0,0,0.45);}
 html[data-palette] .glass-card{background:var(--nx-card);border-color:var(--nx-card-b);box-shadow:inset 0 3px 0 0 var(--nx-top),0 8px 22px -10px rgba(0,0,0,0.4);}
 html.light[data-palette] .glass-panel,html.light[data-palette] .glass-card{box-shadow:inset 0 3px 0 0 var(--nx-top),0 8px 22px -10px rgba(0,0,0,0.15);}
+
+/* Glass palette */
+html[data-palette="glass"]:not(.light) {
+  --color-slate-950: rgba(8, 18, 45, 0.5);
+  --color-slate-900: rgba(255, 255, 255, 0.11);
+  --color-slate-800: rgba(255, 255, 255, 0.2);
+  --color-slate-700: rgba(255, 255, 255, 0.28);
+  --color-slate-600: rgba(255, 255, 255, 0.42);
+  --color-slate-500: rgba(255, 255, 255, 0.62);
+  --color-slate-400: rgba(255, 255, 255, 0.76);
+  --color-slate-300: rgba(255, 255, 255, 0.88);
+  --nx-bg: #0a1736;
+  --nx-m1: #1d4f9c;
+  --nx-m2: #c2562a;
+  --nx-m3: #5b3fb0;
+  --nx-glass: linear-gradient(rgba(8, 18, 45, 0.3), rgba(8, 18, 45, 0.3)), rgba(255, 255, 255, 0.12);
+  --nx-glass-b: rgba(255, 255, 255, 0.24);
+}
+html.light[data-palette="glass"] {
+  --color-blue-300: #3b82f6;
+  --color-blue-400: #2563eb;
+  --color-blue-500: #2563eb;
+  --color-blue-600: #1d4ed8;
+  --color-blue-700: #1e40af;
+  --color-blue-950: #172554;
+  --color-indigo-400: #4f46e5;
+  --color-indigo-500: #4f46e5;
+  --color-indigo-600: #4338ca;
+  --color-slate-950: rgba(255, 255, 255, 0.62);
+  --color-slate-900: rgba(255, 255, 255, 0.55);
+  --color-slate-800: rgba(255, 255, 255, 0.9);
+  --color-slate-700: rgba(255, 255, 255, 0.95);
+  --nx-bg: #e9f1ff;
+  --nx-m1: #9cc7ff;
+  --nx-m2: #ffc7a3;
+  --nx-m3: #c9b8ff;
+  --nx-glass: rgba(255, 255, 255, 0.58);
+  --nx-glass-b: rgba(255, 255, 255, 0.9);
+}
+html[data-palette="glass"] body,
+html[data-palette="glass"] .bg-\[\#0b0f17\] {
+  background-color: transparent;
+}
+html[data-palette="glass"] body {
+  background-color: var(--nx-bg);
+}
+html[data-palette="glass"] body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(45% 40% at 10% 10%, var(--nx-m1) 0%, transparent 70%),
+    radial-gradient(40% 40% at 95% 50%, var(--nx-m2) 0%, transparent 70%),
+    radial-gradient(50% 45% at 25% 100%, var(--nx-m3) 0%, transparent 70%);
+  animation: nx-aurora 28s ease-in-out infinite alternate;
+}
+@keyframes nx-aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+  100% { transform: translate3d(-3%, 4%, 0) scale(1.03); }
+}
+html[data-palette="glass"] .glass-panel,
+html[data-palette="glass"] .glass-card,
+html.light[data-palette="glass"] .glass-panel,
+html.light[data-palette="glass"] .glass-card {
+  background: var(--nx-glass);
+  border: 1px solid var(--nx-glass-b);
+  border-radius: 26px;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+html[data-palette="glass"] .glass-panel,
+html[data-palette="glass"] .glass-card,
+html[data-palette="glass"] [class*="bg-slate-9"],
+html[data-palette="glass"] [class*="bg-slate-8"] {
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+html[data-palette="glass"].nx-lite .glass-panel,
+html[data-palette="glass"].nx-lite .glass-card,
+html[data-palette="glass"].nx-lite [class*="bg-slate-9"],
+html[data-palette="glass"].nx-lite [class*="bg-slate-8"] {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html[data-palette="glass"].nx-lite body::before { animation: none; }
+html[data-palette="glass"] .glass-input,
+html.light[data-palette="glass"] .glass-input {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--nx-glass-b);
+}
+html.light[data-palette="glass"] .glass-input { background: rgba(255, 255, 255, 0.7); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette="glass"] body::before { animation: none; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  html[data-palette="glass"]:not(.light) .glass-panel,
+  html[data-palette="glass"]:not(.light) .glass-card { background: #14234a; }
+}

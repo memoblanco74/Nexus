@@ -1,7 +1,8 @@
-export type PaletteKey = 'classic' | 'teal' | 'lavender' | 'coral' | 'sage' | 'indigo' | 'gold';
+export type PaletteKey = 'classic' | 'glass' | 'teal' | 'lavender' | 'coral' | 'sage' | 'indigo' | 'gold';
 
 export const PALETTES: { key: PaletteKey; ar: string; en: string; dot: [string, string] }[] = [
   { key: 'classic', ar: 'الكلاسيكي', en: 'Classic', dot: ['#3b82f6', '#22d3ee'] },
+  { key: 'glass', ar: 'زجاجي شفاف', en: 'Frosted glass', dot: ['#1d4f9c', '#c2562a'] },
   { key: 'teal', ar: 'تركواز هادئ', en: 'Calm Teal', dot: ['#14b8a6', '#5eead4'] },
   { key: 'lavender', ar: 'لافندر ناعم', en: 'Soft Lavender', dot: ['#8b5cf6', '#c4b5fd'] },
   { key: 'coral', ar: 'مرجاني دافئ', en: 'Warm Coral', dot: ['#f43f5e', '#fda4af'] },
@@ -14,6 +15,9 @@ export const isPalette = (v: unknown): v is PaletteKey => PALETTES.some((p) => p
 
 export const applyPalette = (key: PaletteKey) => {
   const root = document.documentElement;
+  try {
+    if ((navigator.hardwareConcurrency || 8) <= 4) root.classList.add('nx-lite');
+  } catch { /* ignore */ }
   if (key === 'classic') root.removeAttribute('data-palette');
   else root.setAttribute('data-palette', key);
 };
