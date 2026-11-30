@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, PlayCircle, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
 import { cardClass } from '../nursery/ui';
+import { WormBar } from '../fx/WormBar';
 
 const key = (id: string) => `nexus_tour_done_${id}`;
 const START_EVENT = 'nexus:start-tour';
@@ -144,6 +145,7 @@ export const OnboardingTour: React.FC = () => {
           <button onClick={close} className="rounded-lg p-1 text-slate-400 hover:bg-slate-900 hover:text-white" aria-label="close"><X className="h-4 w-4" /></button>
         </div>
         <p className="text-xs leading-relaxed text-slate-300">{tx(s.ar[1], s.en[1])}</p>
+        <WormBar index={Math.min(i, steps.length - 1)} total={steps.length} />
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] text-slate-500">{i + 1} / {steps.length}</span>
           <div className="flex items-center gap-2">

@@ -163,7 +163,7 @@ export const Header: React.FC = () => {
               onClick={() => setShowNotifications(!showNotifications)}
               className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/60 text-slate-300 hover:bg-slate-800 hover:text-white dark:border-slate-800 dark:bg-slate-900/60 light:border-[#cbd5e1] light:bg-[#f1f5f9] light:text-[#334155] transition"
             >
-              <Bell className="h-4 w-4" />
+              <Bell key={unreadNotificationCount} className={`h-4 w-4 ${unreadNotificationCount > 0 ? 'fx-ring' : ''}`} />
               {unreadNotificationCount > 0 && (
                 <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white ring-2 ring-slate-950">
                   {unreadNotificationCount > 9 ? '9+' : unreadNotificationCount}

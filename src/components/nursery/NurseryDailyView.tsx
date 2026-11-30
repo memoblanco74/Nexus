@@ -1,9 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { InkSwitch } from '../fx/InkSwitch';
 import { ClassFilter, matchesClass } from './NurseryClasses';
 import { SkeletonList } from '../ui/Skeleton';
 import { takePending } from '../../lib/pendingOpen';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
-import { CalendarCheck, Check, FileText, Loader2, Plus, Search, Send, Trash2, X } from 'lucide-react';
+import { CalendarCheck, Check, FileText, Plus, Search, Send, Trash2, X } from 'lucide-react';
+import { Spinner } from '../fx/Spinner';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabaseClient';
@@ -158,7 +160,7 @@ const ReportEditor: React.FC<{
             title={dirty ? tx('احفظ أولاً', 'Save first') : ''}
             className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-40"
           >
-            {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+            {sending ? <Spinner size={16} className="" /> : <Send className="h-4 w-4" />}
             {tx('PDF واتساب', 'PDF via WhatsApp')}
           </button>
           <SaveButton signature={JSON.stringify(log)} baseline={baseline} onSave={save} label={tx('حفظ', 'Save')} className="px-5 py-2" />
@@ -239,11 +241,11 @@ const ReportEditor: React.FC<{
             </div>
             <div className="flex flex-wrap gap-4 pt-1 text-xs text-slate-300">
               <label className="flex items-center gap-2">
-                <input type="checkbox" className="h-4 w-4 accent-blue-500" checked={log.used_transport} onChange={(e) => set('used_transport', e.target.checked)} />
+                <InkSwitch checked={log.used_transport} onChange={(v) => set('used_transport', v)} />
                 {tx('استخدم المواصلات', 'Used transport')}
               </label>
               <label className="flex items-center gap-2">
-                <input type="checkbox" className="h-4 w-4 accent-blue-500" checked={log.supplies_brought} onChange={(e) => set('supplies_brought', e.target.checked)} />
+                <InkSwitch checked={log.supplies_brought} onChange={(v) => set('supplies_brought', v)} />
                 {tx('أحضر المستلزمات', 'Brought supplies')}
               </label>
             </div>

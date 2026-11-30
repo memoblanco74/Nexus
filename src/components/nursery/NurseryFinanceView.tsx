@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { SlideTabs } from '../fx/SlideTabs';
 import { takePending } from '../../lib/pendingOpen';
 import { askConfirm } from '../../lib/dialog';
 import { Plus, Trash2, Wallet } from 'lucide-react';
@@ -376,13 +377,7 @@ export const PaymentsTab: React.FC<{ core: NurseryCore }> = ({ core }) => {
   );
 };
 
-const PageTabs: React.FC<{ tabs: Array<[string, string]>; value: string; onChange: (k: string) => void }> = ({ tabs, value, onChange }) => (
-  <div className="flex gap-2 overflow-x-auto pb-1">
-    {tabs.map(([k, label]) => (
-      <button key={k} onClick={() => onChange(k)} className={`shrink-0 rounded-xl border px-4 py-2 text-xs font-bold ${value === k ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-700 text-slate-400'}`}>{label}</button>
-    ))}
-  </div>
-);
+const PageTabs: React.FC<{ tabs: Array<[string, string]>; value: string; onChange: (k: string) => void }> = ({ tabs, value, onChange }) => <SlideTabs tabs={tabs} value={value} onChange={onChange} />;
 
 export const NurserySubscriptionsView: React.FC<{ core: NurseryCore }> = ({ core }) => {
   const { isRTL } = useApp();

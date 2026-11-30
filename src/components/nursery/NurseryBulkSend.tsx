@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Loader2, Send } from 'lucide-react';
+import { Check, Send } from 'lucide-react';
+import { Spinner } from '../fx/Spinner';
 import { useApp } from '../../context/AppContext';
 import { Badge, Modal } from './ui';
 import { buildReportHtml, renderReportPdf, sendReportViaWhatsApp } from './reportPdf';
@@ -78,7 +79,7 @@ export const NurseryBulkSend: React.FC<{ day: string; children: Child[]; logs: R
                 <p className="text-[11px] text-slate-500" dir="ltr">{phone || tx('لا يوجد رقم هاتف', 'No phone')}</p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
-                {st === 'preparing' && <Loader2 className="h-4 w-4 animate-spin text-slate-400" />}
+                {st === 'preparing' && <Spinner size={16} className="text-slate-400" />}
                 {st === 'sent' && <Badge tone="ok"><Check className="inline h-3 w-3" /> {tx('تم', 'Sent')}</Badge>}
                 {st === 'error' && <Badge tone="bad">{tx('خطأ', 'Error')}</Badge>}
                 {(st === 'ready' || st === 'sent') && phone && (

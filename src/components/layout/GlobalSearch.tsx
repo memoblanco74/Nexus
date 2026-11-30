@@ -130,7 +130,7 @@ export const GlobalSearch: React.FC = () => {
     : isRTL ? 'بحث في المرضى، الحجوزات، الفواتير، الأصناف...' : 'Search patients, bookings, invoices, stock...';
 
   return (
-    <div className="relative w-full">
+    <div className="fx-rubber relative w-full">
       <Search className={`absolute top-2.5 ${isRTL ? 'right-3' : 'left-3'} h-4 w-4 text-slate-400`} />
       <input
         ref={inputRef}

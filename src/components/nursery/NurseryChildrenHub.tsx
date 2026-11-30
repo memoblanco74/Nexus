@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { SlideTabs } from '../fx/SlideTabs';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
 import { NurseryChildrenView } from './NurseryChildrenView';
@@ -38,11 +39,7 @@ export const NurseryChildrenHub: React.FC<{ core: NurseryCore }> = ({ core }) =>
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        {tabs.map(([k, label]) => (
-          <button key={k} onClick={() => setTab(k)} className={`shrink-0 rounded-xl border px-4 py-2 text-xs font-bold ${cur === k ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-700 text-slate-400'}`}>{label}{k === 'chat' && chatUnread > 0 && <span className="ms-1.5 rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">{chatUnread}</span>}</button>
-        ))}
-      </div>
+      <SlideTabs tabs={tabs.map(([k, label]) => [k, label, k === 'chat' && chatUnread > 0 ? <span className="ms-1.5 rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">{chatUnread}</span> : null] as [string, string, React.ReactNode])} value={cur} onChange={(k) => setTab(k as Tab)} />
       {cur === 'children' ? <NurseryChildrenView core={core} /> : cur === 'daily' ? <NurseryDailyView core={core} /> : cur === 'chat' ? <NurseryChatTab /> : <PaymentsTab core={core} />}
     </div>
   );

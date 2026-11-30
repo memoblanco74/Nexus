@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Loader2 } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { Spinner } from '../fx/Spinner';
 import { useApp } from '../../context/AppContext';
 
 interface SaveButtonProps {
@@ -41,7 +42,7 @@ export const SaveButton: React.FC<SaveButtonProps> = ({ signature, baseline, onS
       type="button"
       onClick={run}
       disabled={busy || clean || disabled}
-      className={`flex items-center justify-center gap-1.5 rounded-xl text-xs font-bold transition ${
+      className={`flex items-center justify-center gap-1.5 text-xs font-bold transition-all duration-300 ${busy ? 'rounded-full' : 'rounded-xl'} ${
         showSaved
           ? 'bg-emerald-700/30 text-emerald-300 cursor-default'
           : clean
@@ -49,7 +50,7 @@ export const SaveButton: React.FC<SaveButtonProps> = ({ signature, baseline, onS
           : 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 hover:bg-blue-500 disabled:opacity-50'
       } ${className}`}
     >
-      {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : showSaved ? <Check className="h-3.5 w-3.5" /> : null}
+      {busy ? <Spinner size={14} /> : showSaved ? <Check className="h-3.5 w-3.5 fx-pop" /> : null}
       <span>{showSaved ? (isRTL ? 'تم الحفظ' : 'Saved') : label || (isRTL ? 'حفظ' : 'Save')}</span>
     </button>
   );

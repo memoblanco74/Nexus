@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { InkSwitch } from '../fx/InkSwitch';
 import { Copy, ExternalLink, Link2, Pencil, Plus, RefreshCw, Stethoscope } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { supabase } from '../../lib/supabaseClient';
@@ -70,7 +71,7 @@ const DoctorForm: React.FC<{ doctor: Doctor | null; tenantId: string; onClose: (
         <Field label={tx('مدة الكشف (دقيقة)', 'Slot (min)')}><input className={inputClass} inputMode="numeric" value={f.slot} onChange={(e) => setF({ ...f, slot: e.target.value })} /></Field>
         <Field label={tx('عمولة %', 'Commission %')}><input className={inputClass} inputMode="decimal" value={f.commission} onChange={(e) => setF({ ...f, commission: e.target.value })} /></Field>
       </div>
-      <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" className="h-4 w-4 accent-blue-500" checked={f.active} onChange={(e) => setF({ ...f, active: e.target.checked })} />{tx('يستقبل حجوزات', 'Accepting bookings')}</label>
+      <label className="flex items-center gap-2 text-xs text-slate-300"><InkSwitch checked={f.active} onChange={(v) => setF({ ...f, active: v })} />{tx('يستقبل حجوزات', 'Accepting bookings')}</label>
     </Modal>
   );
 };

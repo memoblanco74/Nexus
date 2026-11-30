@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { SwipeConfirm } from '../fx/SwipeConfirm';
 import { Plus, Pencil, TrendingUp, Wallet } from 'lucide-react';
 import { askConfirm } from '../../lib/dialog';
 import { useApp } from '../../context/AppContext';
@@ -92,7 +93,7 @@ const PayModal: React.FC<{ staff: Staff; period: string; tenantId: string; sugge
   };
 
   return (
-    <Modal title={`${tx('صرف مرتب', 'Pay salary')} — ${staff.full_name}`} onClose={onClose} footer={<button disabled={busy} onClick={save} className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500 disabled:opacity-50">{tx('تأكيد الصرف', 'Confirm payment')} — {money(net)}</button>}>
+    <Modal title={`${tx('صرف مرتب', 'Pay salary')} — ${staff.full_name}`} onClose={onClose} footer={<div className="w-full"><SwipeConfirm label={`${tx('اسحب لتأكيد الصرف', 'Swipe to confirm')} — ${money(net)}`} disabled={busy} onConfirm={save} /></div>}>
       <p className="text-xs text-slate-400">{tx('المرتب الأساسي', 'Base salary')}: <b className="text-white">{money(Number(staff.monthly_salary))}</b> • {period}</p>
       <Field label={tx('خصومات (غياب / جزاءات)', 'Deductions')}><input className={inputClass} inputMode="decimal" value={deduction} onChange={(e) => setDeduction(e.target.value)} /></Field>
       <Field label={tx('مكافآت / إضافي', 'Bonus')}><input className={inputClass} inputMode="decimal" value={bonus} onChange={(e) => setBonus(e.target.value)} /></Field>

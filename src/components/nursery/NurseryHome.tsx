@@ -7,6 +7,10 @@ import { requestOpen } from '../../lib/pendingOpen';
 import { cardClass } from './ui';
 import { NurseryCore, cairoToday, childDue, daysUntil, monthOf } from './nurseryApi';
 import { childPhone, openWhatsApp } from './NurseryExtras';
+import { Odometer } from '../fx/Odometer';
+import { TideRing } from '../fx/TideRing';
+import { RadialFab } from '../fx/RadialFab';
+import { Check } from 'lucide-react';
 
 interface LogRow { child_id: string; status: string }
 interface StaffRow { id: string; full_name: string; monthly_salary: number; active: boolean; raise_percent: number; raise_month: number | null; last_raise_on: string | null }
@@ -178,6 +182,24 @@ export const NurseryHome: React.FC<{ core: NurseryCore }> = ({ core }) => {
     can('expenses.add') && { key: 'exp', label: tx('تسجيل مصروف', 'Record expense'), icon: <Receipt className="h-4 w-4" />, run: () => go('add_expense', '1', 'accounting') },
   ].filter(Boolean) as Array<{ key: string; label: string; icon: React.ReactNode; run: () => void }>;
 
+  const dueTotal = active.reduce((sum, c) => sum + childDue(c.id, core.childFees, core.feeItems), 0);
+  const collectedTotal = active.reduce((sum, c) => {
+    const due = childDue(c.id, core.childFees, core.feeItems);
+    const paid = core.payments.filter((p) => p.child_id === c.id && p.period === period).reduce((a, p) => a + p.amount, 0);
+    return sum + Math.min(due, paid);
+  }, 0);
+  const collectionPct = dueTotal > 0 ? (collectedTotal / dueTotal) * 100 : 0;
+  const attendancePct = active.length > 0 ? (present.length / active.length) * 100 : 0;
+
+  const checklist = [
+    { key: 'cls', label: tx('أنشئ الفصول', 'Create classes'), done: core.classes.length > 0 },
+    { key: 'child', label: tx('أضف الأطفال', 'Add children'), done: core.children.length > 0 },
+    { key: 'fee', label: tx('عرّف أنواع الاشتراكات وأسعارها', 'Define subscription types and prices'), done: core.feeItems.length > 0 },
+    { key: 'pay', label: tx('سجّل أول دفعة', 'Record the first payment'), done: core.payments.length > 0 },
+    ...(showStaff ? [{ key: 'staff', label: tx('أضف الموظفين', 'Add staff'), done: staff.length > 0 }] : []),
+  ];
+  const showChecklist = can('children.add') && can('fees.edit') && checklist.some((c) => !c.done);
+
   const net = (m: MoneyMonth) => m.collected - m.expenses - m.salaries;
 
   return (
@@ -187,11 +209,36 @@ export const NurseryHome: React.FC<{ core: NurseryCore }> = ({ core }) => {
         <p className="mt-1 text-xs text-slate-400">{nurseryName} • {today}</p>
       </div>
 
+      {showQuick && quick.length > 0 && <RadialFab actions={quick.map((q) => ({ key: q.key, label: q.label, icon: q.icon, run: q.run }))} />}
+
       {showQuick && quick.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="hidden flex-wrap gap-2 sm:flex">
           {quick.map((q) => (
             <button key={q.key} data-write="1" onClick={q.run} className="flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-blue-500">{q.icon}{q.label}</button>
           ))}
+        </div>
+      )}
+
+      {showChecklist && (
+        <div className={`${cardClass} space-y-2`}>
+          <h3 className="text-xs font-bold text-white">{tx('خطوات إعداد الحضانة', 'Nursery setup steps')} <span className="font-normal text-slate-500">({checklist.filter((c) => c.done).length}/{checklist.length})</span></h3>
+          {checklist.map((c) => (
+            <div key={c.key} className="flex items-center gap-3 rounded-xl border border-slate-800 px-3 py-2 text-xs">
+              <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${c.done ? 'border-blue-500 bg-blue-600 text-white' : 'border-slate-600'}`}>{c.done && <Check className="h-3.5 w-3.5 fx-pop" />}</span>
+              <span className={c.done ? 'fx-strike text-slate-500' : 'text-slate-200'}>{c.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {(showAttendance || showMoney) && active.length > 0 && (
+        <div className={`${cardClass} flex flex-wrap items-center justify-around gap-4`}>
+          {showAttendance && (
+            <div className="flex flex-col items-center gap-2"><TideRing percent={attendancePct} /><span className="text-[11px] text-slate-400">{tx('نسبة الحضور اليوم', 'Attendance today')}</span></div>
+          )}
+          {showMoney && dueTotal > 0 && (
+            <div className="flex flex-col items-center gap-2"><TideRing percent={collectionPct} /><span className="text-[11px] text-slate-400">{tx('نسبة تحصيل الشهر', 'Collection this month')}</span></div>
+          )}
         </div>
       )}
 
@@ -199,7 +246,7 @@ export const NurseryHome: React.FC<{ core: NurseryCore }> = ({ core }) => {
         {tiles.map((t) => (
           <button key={t.label} onClick={() => setScreen(t.go)} className={`${cardClass} space-y-2 text-start transition hover:border-slate-600`}>
             {t.icon}
-            <p className="text-2xl font-extrabold text-white">{t.value}</p>
+            <p className="text-2xl font-extrabold text-white"><Odometer value={t.value} /></p>
             <p className="text-[11px] text-slate-400">{t.label}</p>
           </button>
         ))}
@@ -304,7 +351,7 @@ export const NurseryHome: React.FC<{ core: NurseryCore }> = ({ core }) => {
             ].map((r) => (
               <div key={r.label} className="rounded-xl border border-slate-800 p-3">
                 <p className="text-[10px] text-slate-500">{r.label}</p>
-                <p className="text-sm font-extrabold text-white">{money(r.cur)}</p>
+                <p className="text-sm font-extrabold text-white"><Odometer value={money(r.cur)} /></p>
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-[10px] text-slate-500">{money(r.prev)}</span>
                   <Delta cur={r.cur} prev={r.prev} goodWhenUp={r.good} />
@@ -337,7 +384,7 @@ export const NurseryHome: React.FC<{ core: NurseryCore }> = ({ core }) => {
       {showMoney && (
         <div className={`${cardClass} flex items-center justify-between`}>
           <span className="text-xs text-slate-400">{tx('المتبقي تحصيله هذا الشهر', 'Outstanding this month')}</span>
-          <span className="text-lg font-extrabold text-red-400">{money(outstanding)}</span>
+          <span className="text-lg font-extrabold text-red-400"><Odometer value={money(outstanding)} /></span>
         </div>
       )}
     </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { InkSwitch } from '../fx/InkSwitch';
 import { useApp } from '../../context/AppContext';
 import { UserPlus, Trash2, ShieldCheck, SlidersHorizontal } from 'lucide-react';
 import { supabase } from '../../lib/supabaseClient';
@@ -219,8 +220,8 @@ export const AssistantsView: React.FC = () => {
                     </div>
                     {defs.map((d) => (
                       <label key={d.key} className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-800 px-3 py-2 text-xs text-white">
-                        <input type="checkbox" className="h-4 w-4 shrink-0 accent-blue-500" checked={permSel.includes(d.key)} onChange={() => setPermSel(permSel.includes(d.key) ? permSel.filter((x) => x !== d.key) : [...permSel, d.key])} />
-                        {isRTL ? d.ar : d.en}
+                        <span className="flex-1">{isRTL ? d.ar : d.en}</span>
+                        <InkSwitch checked={permSel.includes(d.key)} onChange={(v) => setPermSel(v ? [...permSel, d.key] : permSel.filter((x) => x !== d.key))} />
                       </label>
                     ))}
                   </div>

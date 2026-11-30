@@ -2,7 +2,8 @@ import { SaveButton } from '../ui/SaveButton';
 import React, { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Camera, X, Loader2 } from 'lucide-react';
+import { Camera, X,  } from 'lucide-react';
+import { Spinner } from '../fx/Spinner';
 
 export const ProfileEditModal: React.FC<{ isRTL: boolean; onClose: () => void }> = ({ isRTL, onClose }) => {
   const { profile, updateProfileDetails, uploadAvatar, changePassword } = useAuth();
@@ -96,7 +97,7 @@ export const ProfileEditModal: React.FC<{ isRTL: boolean; onClose: () => void }>
             )}
             <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition">
               {uploadingAvatar ? (
-                <Loader2 className="h-5 w-5 text-white animate-spin" />
+                <Spinner size={20} className="text-white" />
               ) : (
                 <Camera className="h-5 w-5 text-white" />
               )}

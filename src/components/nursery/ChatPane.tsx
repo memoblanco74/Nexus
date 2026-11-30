@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { SendPlane } from '../fx/SendPlane';
 import { Send } from 'lucide-react';
 
 export interface ChatMsg {
@@ -90,7 +91,7 @@ export const ChatPane: React.FC<{
             className={`flex-1 rounded-xl border px-3 py-2 text-xs focus:outline-none ${light ? 'border-slate-200 bg-slate-50 text-slate-800 focus:border-indigo-500' : 'border-slate-800 bg-slate-900 text-white placeholder-slate-500 focus:border-blue-500'}`}
           />
           <button type="submit" disabled={busy || !text.trim()} className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white disabled:opacity-40 ${light ? 'bg-indigo-600' : 'bg-blue-600'}`}>
-            <Send className="h-4 w-4" />
+            <SendPlane />
           </button>
         </form>
       ) : (

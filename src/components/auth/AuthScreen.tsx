@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { ShieldCheck, Mail, Lock, User, Phone, ArrowRight, Loader2, Languages, Sun, Moon } from 'lucide-react';
+import { ShieldCheck, Mail, Lock, User, Phone, ArrowRight, Languages, Sun, Moon } from 'lucide-react';
+import { Spinner } from '../fx/Spinner';
 
 type Mode = 'login' | 'signup' | 'forgot_username' | 'forgot_password';
 
@@ -252,7 +253,7 @@ const SubmitButton: React.FC<{ loading: boolean; label: string }> = ({ loading, 
     disabled={loading}
     className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-500 transition active:scale-95 disabled:opacity-60"
   >
-    {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+    {loading ? <Spinner size={16} className="" /> : <ArrowRight className="h-4 w-4" />}
     <span>{label}</span>
   </button>
 );

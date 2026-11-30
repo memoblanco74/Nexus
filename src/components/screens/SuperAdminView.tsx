@@ -1,4 +1,5 @@
 import { askConfirm, askPrompt } from '../../lib/dialog';
+import { SendPlane } from '../fx/SendPlane';
 import { ChatSubscriberProfile, profileSearchText } from './ChatSubscriberProfile';
 import { supabase } from '../../lib/supabaseClient';
 import { RenewSubscriptionModal } from '../modals/RenewSubscriptionModal';
@@ -710,7 +711,7 @@ export const SuperAdminView: React.FC = () => {
                     type="submit"
                     className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white hover:bg-blue-500 transition active:scale-95 shrink-0"
                   >
-                    <Send className="h-4 w-4" />
+                    <SendPlane />
                   </button>
                 </div>
               </form>

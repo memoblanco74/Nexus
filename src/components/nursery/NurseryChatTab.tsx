@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, MessageCircle, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, MessageCircle, Search } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabaseClient';
@@ -79,10 +79,22 @@ export const NurseryChatTab: React.FC = () => {
     await loadThreads();
   };
 
+  const pinKey = `nexus_chat_pins_${tenantId}`;
+  const [pins, setPins] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem(pinKey) || '[]'); } catch { return []; }
+  });
+  const togglePin = (id: string) => {
+    setPins((p) => {
+      const n = p.includes(id) ? p.filter((x) => x !== id) : [...p, id];
+      try { localStorage.setItem(pinKey, JSON.stringify(n)); } catch { /* ignore */ }
+      return n;
+    });
+  };
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return threads.filter((t) => !needle || t.full_name.toLowerCase().includes(needle));
-  }, [threads, q]);
+    const f = threads.filter((t) => !needle || t.full_name.toLowerCase().includes(needle));
+    return [...f.filter((t) => pins.includes(t.child_id)), ...f.filter((t) => !pins.includes(t.child_id))];
+  }, [threads, q, pins]);
   const current = threads.find((t) => t.child_id === selected);
   const myName = profile?.fullName || profile?.username || '';
 
@@ -96,14 +108,17 @@ export const NurseryChatTab: React.FC = () => {
         <div className="max-h-[65vh] space-y-2 overflow-y-auto">
           {loaded && list.length === 0 && <p className="py-10 text-center text-xs text-slate-500">{tx('لا توجد محادثات متاحة لك', 'No chats available to you')}</p>}
           {list.map((t) => (
-            <button key={t.child_id} onClick={() => setSelected(t.child_id)} className={`${cardClass} flex w-full items-center gap-3 text-start transition hover:border-slate-600 ${selected === t.child_id ? 'border-blue-500/60' : ''}`}>
+            <div key={t.child_id} role="button" tabIndex={0} onClick={() => setSelected(t.child_id)} onKeyDown={(e) => { if (e.key === 'Enter') setSelected(t.child_id); }} className={`${cardClass} flex w-full cursor-pointer items-center gap-3 text-start transition hover:border-slate-600 ${selected === t.child_id ? 'border-blue-500/60' : ''}`}>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-blue-300"><MessageCircle className="h-4 w-4" /></span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-xs font-bold text-white">{t.full_name}</span>
                 <span className="block truncate text-[11px] text-slate-400">{t.last_body ? `${t.last_kind === 'staff' ? tx('أنت/الحضانة: ', 'Nursery: ') : ''}${t.last_body}` : tx('لا توجد رسائل', 'No messages')}</span>
               </span>
               {t.unread > 0 && <span className="rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-bold text-white">{t.unread}</span>}
-            </button>
+              <button type="button" aria-label="pin" onClick={(e) => { e.stopPropagation(); togglePin(t.child_id); }} className="rounded-lg p-1 text-slate-500 hover:text-amber-300">
+                <Bookmark key={String(pins.includes(t.child_id))} className={`h-4 w-4 ${pins.includes(t.child_id) ? 'fx-pop fill-amber-400 text-amber-400' : ''}`} />
+              </button>
+            </div>
           ))}
         </div>
       </div>

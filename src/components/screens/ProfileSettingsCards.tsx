@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { Camera, Loader2, LogOut } from 'lucide-react';
+import { Camera, LogOut } from 'lucide-react';
+import { Spinner } from '../fx/Spinner';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
 
@@ -32,7 +33,7 @@ export const ProfilePhotoCard: React.FC = () => {
           </div>
         )}
         <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition group-hover:opacity-100">
-          {busy ? <Loader2 className="h-5 w-5 animate-spin text-white" /> : <Camera className="h-5 w-5 text-white" />}
+          {busy ? <Spinner size={20} className="text-white" /> : <Camera className="h-5 w-5 text-white" />}
         </span>
       </button>
       <div className="min-w-0 flex-1">
